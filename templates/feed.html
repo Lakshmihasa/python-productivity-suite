@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Social Feed</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; }
+        .post { background: white; padding: 15px; margin: 15px auto; width: 60%; border-radius: 8px; }
+        .author { font-weight: bold; }
+        .time { color: gray; font-size: 12px; }
+        img { max-width: 100%; margin-top: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">🌐 Social Media Feed</h2>
+
+{% for post in posts %}
+<div class="post">
+    <div class="author">{{ post.author.username }}</div>
+    <div class="time">{{ post.created_at }}</div>
+    <p>{{ post.content }}</p>
+
+    {% if post.image %}
+        <img src="{{ post.image.url }}">
+    {% endif %}
+
+    <p>❤️ Likes: {{ post.likes.count }}</p>
+
+    <hr>
+    <strong>Comments:</strong>
+    {% for comment in post.comments.all %}
+        <p>- {{ comment.author.username }}: {{ comment.content }}</p>
+    {% empty %}
+        <p>No comments yet.</p>
+    {% endfor %}
+</div>
+{% endfor %}
+
+</body>
+</html>
